@@ -31,11 +31,21 @@ public class Superstructure {
     private final Finger m_finger;
     private final Elevator m_ele;
     private final Optional<Vision> m_cam1;
+    /* Makes 4 member variables and finalizes them. (does not initialize them)
+     * The variables are of the types Coral, Finger, Elevator, and Optical<Vision>,
+     * and are named similar.
+     */
 
     public final EventLoop stateEventLoop = new EventLoop();
     private State m_state = State.IDLE;
+    /* Makes and finalizes a variable stateEventLoop, of the type EventLoop.
+     * Next line makes a member variable m_state of type State and initializes it as IDLE.
+     */
 
     private final Trigger trg_isSimulation = new Trigger(Robot::isSimulation);
+    /* Makes and finalizes a variable trg_isSimulation, of the type Trigger.
+     * In the initializing statement, Trigger includes Robot::isSimulation in the parentheses.
+     */
 
     /* requests */
     /* reqs: auton */
@@ -45,9 +55,14 @@ public class Superstructure {
     private boolean m_autonEleToL3Req = false;
     private boolean m_autonEleToL4Req = false;
     private boolean m_autonScoreReq = false;
+    /* Makes member variable booleans for autonEleToHPReq, autonEleToL1Req through L4, and
+     * autonScoreReq, and sets them all to false.
+     */
 
     private boolean m_simIntook = false;
     private boolean m_simScored = false;
+    /* Makes member variable booleans for simIntook and simScored and sets them both to false.
+     */
 
     /* state transitions */
     /* autoTrgs */
@@ -57,6 +72,11 @@ public class Superstructure {
     private final Trigger trg_autonL3Req = new Trigger(() -> m_autonEleToL3Req); 
     private final Trigger trg_autonL4Req = new Trigger(() -> m_autonEleToL4Req); 
     private final Trigger trg_autonScoreReq = new Trigger(() -> m_autonScoreReq);
+    /* Makes BooleanSuppliers of type trigger, called trg_autonEleToHPReq, 
+     * trg_autonEleToL1Req through L4, and trg_autonScoreReq, and they check
+     * the autonEle member variables.
+     */
+
     /* teleopTrgs */
     private final Trigger trg_teleopEleToHPReq;
     private final Trigger trg_teleopL1Req; 
@@ -66,16 +86,31 @@ public class Superstructure {
     private final Trigger trg_teleopScoreReq;
     private final Trigger trg_algaeRemovalL2Req;
     private final Trigger trg_algaeRemovalL3Req;
+    /* Makes and finalizes but does not initialize varibles of type Trigger
+     * called trg_teleopEleToHPReq, trg_teleopL1Req to trg_teleopL4Req, trg_teleopScoreReq,
+     * trg_algaeRemovalL2Req and trg_algaeRemovalL3Req.
+     */
 
     /* teleopTrgs: overrides */
     private final Trigger trg_inOverride;
+    /* Makes and finalizes but does not initialize varible of type Trigger called
+     * trg_inOverride.
+     */
+
     /* sim transitions */
     private final Trigger simTransTrg_intook = new Trigger(() -> m_simIntook);
     private final Trigger simTransTrg_scored = new Trigger(() -> m_simScored);
+    /* Makes and finalizes BooleanSuppliers of type Trigger simTransTrg_intook and 
+     * simTransTrg_scored for member variables simIntook and simScored.
+     */
+
     /* Frsies Transition Trigs */
    private final Trigger transTrg_eleNearSetpt; // used for any ele mvmt state
     private final Trigger transTrg_topSensor;
     private final Trigger transTrg_botSensor;
+    /* Makes and finalizes variables of type Trigger called transTrg_eleNearSetpt,
+     * transTrg_topSensor, and transTrg_botSensor.
+     */
 
     /* states */
     public final Trigger stateTrg_idle = new Trigger(stateEventLoop, () -> m_state == State.IDLE);
@@ -90,6 +125,9 @@ public class Superstructure {
     public final Trigger stateTrg_scoreReady = new Trigger(stateEventLoop, () -> m_state == State.SCORE_READY);
     public final Trigger stateTrg_scoring = new Trigger(stateEventLoop, () -> m_state == State.SCORING);
     public final Trigger stateTrg_scored = new Trigger(stateEventLoop, () -> m_state == State.SCORED);
+    /* 
+     * 
+     */
 
     public final Trigger stateTrg_algaeRemovalL2 = new Trigger(stateEventLoop, () -> m_state == State.ALGAE_FINGER_L2);
     public final Trigger stateTrg_algaeRemovalL3 = new Trigger(stateEventLoop, () -> m_state == State.ALGAE_FINGER_L3);
